@@ -141,7 +141,7 @@ class CarouselSliderState extends State<CarouselSlider>
 
             CarouselPageChangedReason previousReason = mode;
             changeMode(CarouselPageChangedReason.timed);
-            final double? currentPage = carouselState!.pageController!.page;
+            final double? currentPage = carouselState?.pageController?.page;
             if (currentPage == null) return;
             int nextPage = currentPage.round() + 1;
             int itemCount = widget.itemCount ?? widget.items!.length;
