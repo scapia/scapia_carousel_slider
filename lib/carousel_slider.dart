@@ -141,7 +141,9 @@ class CarouselSliderState extends State<CarouselSlider>
 
             CarouselPageChangedReason previousReason = mode;
             changeMode(CarouselPageChangedReason.timed);
-            int nextPage = carouselState!.pageController!.page!.round() + 1;
+            final double? currentPage = carouselState?.pageController?.page;
+            if (currentPage == null) return;
+            int nextPage = currentPage.round() + 1;
             int itemCount = widget.itemCount ?? widget.items!.length;
 
             if (nextPage >= itemCount &&
@@ -294,9 +296,9 @@ class CarouselSliderState extends State<CarouselSlider>
 
   @override
   void dispose() {
+    clearTimer();
     pageController?.dispose();
     super.dispose();
-    clearTimer();
   }
 
   @override
